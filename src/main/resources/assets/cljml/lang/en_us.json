@@ -1,0 +1,13 @@
+{
+  "itemGroup.cljml": "Example Mod Tab",
+  "block.cljml.example_block": "Example Block",
+  "item.cljml.example_item": "Example Item",
+
+  "cljml.configuration.title": "cljml Configs",
+  "cljml.configuration.section.cljml.common.toml": "cljml Configs",
+  "cljml.configuration.section.cljml.common.toml.title": "cljml Configs",
+  "cljml.configuration.items": "Item List",
+  "cljml.configuration.logDirtBlock": "Log Dirt Block",
+  "cljml.configuration.magicNumberIntroduction": "Magic Number Text",
+  "cljml.configuration.magicNumber": "Magic Number"
+}
