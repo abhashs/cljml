@@ -1,8 +1,7 @@
 (ns net.sono.cljml.block
   (:require [net.sono.cljml.util :refer [make-proxy-form to-ref-atom]])
   (:import (java.util.function Supplier)
-           (net.minecraft.world.level.block BaseEntityBlock Block)
-           (net.minecraft.world.level.block.entity BlockEntity BlockEntityType$BlockEntitySupplier BlockEntityType$Builder)))
+           ))
 
 
 (defmacro defblock
@@ -24,13 +23,13 @@
 
 (defmacro defblockentity
   [name & {:keys [extends override]
-           :or   {extends  `BlockEntity
+           :or   {extends  'net.minecraft.world.level.block.entity.BlockEntity
                   override {}}}]
   `(def ~name
      {:type :block-entity-factory
       :create-fn
       (fn [~'type ~'pos ~'state]
-        (proxy [BlockEntity] [~'type ~'pos ~'state]
+        (proxy ['net.minecraft.world.level.block.entity.BlockEntity] [~'type ~'pos ~'state]
           ~@(for [[method-name method-impl] override]
               `(~method-name [~'& ~'args]
                  (apply ~method-impl ~'this ~'args)))))}))
@@ -47,11 +46,11 @@
           :register-fn
           (reify Supplier
             (get [~'_]
-              (let [block-array# (into-array Block
+              (let [block-array# (into-array 'net.minecraft.world.level.Block
                                              (map #(deref (:ref %)) ~blocks))
                     type-atom-ref# ~ref-atom
-                    builder# (BlockEntityType$Builder/of
-                               (reify BlockEntityType$BlockEntitySupplier
+                    builder# ('net.minecraft.world.level.block.BlockEntityType$Builder/of
+                               (reify 'net.minecraft.world.level.block.BlockEntityType$BlockEntitySupplier
                                  (create [~'_ ~'pos ~'state]
                                    ((:create-fn ~block-entity-def)
                                     @type-atom-ref# ~'pos ~'state)))
@@ -60,7 +59,7 @@
 
 (defmacro defentityblock
   [name block-entity-def & {:keys [extends properties override]
-                            :or   {extends    `BaseEntityBlock
+                            :or   {extends    'net.minecraft.world.level.block.BaseEntityBlock
                                    properties '(BlockBehaviour$Properties/of)}}]
   (let [block-ref-atom (to-ref-atom name)
         entity-type-name (symbol (str name "-entity-type"))
@@ -84,10 +83,10 @@
           (reify Supplier
             (get [~'_]
               (let [block# @~block-ref-atom
-                    block-array# (into-array Block [block#])
+                    block-array# (into-array 'net.minecraft.world.level.block.Block [block#])
                     type-atom-ref# ~entity-type-ref-atom
-                    builder# (BlockEntityType$Builder/of
-                               (reify BlockEntityType$BlockEntitySupplier
+                    builder# ('BlockEntityType$Builder/of
+                               (reify 'BlockEntityType$BlockEntitySupplier
                                  (create [~'_ ~'pos ~'state]
                                    ((:create-fn ~block-entity-def)
                                     @type-atom-ref# ~'pos ~'state)))

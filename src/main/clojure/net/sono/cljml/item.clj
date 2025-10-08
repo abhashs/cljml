@@ -1,11 +1,11 @@
 (ns net.sono.cljml.item
   (:require [net.sono.cljml.util :refer [make-proxy-form to-ref-atom]])
   (:import (java.util.function Supplier)
-           (net.minecraft.world.item Item Item$Properties)))
+           ))
 
 (defmacro defitem
   [name & {:keys [extends override properties]
-           :or   {extends    `Item
+           :or   {extends    'net.minecraft.world.item.Item
                   properties '(Item$Properties.)}}]
   `(do
      (let [~(to-ref-atom name) (atom nil)]
